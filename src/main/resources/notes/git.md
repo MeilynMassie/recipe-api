@@ -1,9 +1,9 @@
-### GIT 
+# GIT
 
 ---
 
 1. TO CREATE SSH KEY FOR GIT
-    **NOTE: REMOTE SHOULD SAY git@github.com:<USERNAME>/<REP>.git NOT https://github.com/<USERNAME>/<REP>.git**
+    **NOTE: REMOTE SHOULD SAY <git@github.com>:[USERNAME]/[REPO_NAME].git NOT <https://github.com/[USERNAME]/[REPO_NAME].git>**
 
    a. `ssh-keygen -t ed25519 -C "<EMAIL>"`
 
@@ -12,17 +12,18 @@
    c. `ssh -T git@github.com`
 
    d. `git remote set-url origin git@github.com:<USERNAME>/<REPO_NAME>.git`
-3. SET USERNAME AND EMAIL GLOBALLY
+2. SET USERNAME AND EMAIL GLOBALLY
 
    a. `git config --global user.name "<USERNAME>"`
 
    b. `git config --global user.email "<EMAIL>"`
-5. VERIFY USERNAME AND EMAIL
+3. VERIFY USERNAME AND EMAIL
 
    a. `git config user.name`
 
    b. `git config user.email`
-7. TO CHANGE USERNAME AND EMAIL IN COMMIT (ALSO EASIER WITH A GIT LIBRARY)
+4. TO CHANGE USERNAME AND EMAIL IN COMMIT (ALSO EASIER WITH A GIT LIBRARY)
+
     ```
     git filter-branch --env-filter '
     OLD_EMAIL="<WRONG_EMAIL>"

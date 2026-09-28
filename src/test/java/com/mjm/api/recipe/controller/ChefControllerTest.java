@@ -21,12 +21,16 @@ import org.springframework.test.util.ReflectionTestUtils;
 import com.mjm.api.recipe.model.Chef;
 import com.mjm.api.recipe.dto.ChangeRequest.UpdateChefRequest;
 import com.mjm.api.recipe.service.ChefService;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @ExtendWith(MockitoExtension.class)
 class ChefControllerTest {
 
     @Mock
     private ChefService chefService;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
 
     @InjectMocks
     private ChefController controller;
@@ -74,11 +78,15 @@ class ChefControllerTest {
     }
 
     @Test
-    void createChefDelegatesToService() {
+    void createChefHashesPasswordAndReturnsCreated() {
         Chef chef = new Chef();
+        chef.setPassword("plain");
+        when(passwordEncoder.encode("plain")).thenReturn("hashed");
 
-        controller.createChef(chef);
+        ResponseEntity<Void> result = controller.createChef(chef);
 
+        assertEquals(HttpStatus.CREATED, result.getStatusCode());
+        assertEquals("hashed", chef.getPassword());
         verify(chefService).createChef(chef);
     }
 

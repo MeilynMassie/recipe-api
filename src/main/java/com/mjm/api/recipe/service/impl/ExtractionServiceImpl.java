@@ -24,7 +24,7 @@ public class ExtractionServiceImpl implements  ExtractionService{
 
     public ExtractionServiceImpl(RestClient.Builder builder) {
         this.restClient = builder
-                .baseUrl("http://127.0.0.1:9000")
+                .baseUrl("${app.fast.api.url}")
                 .build();
     }
     
@@ -83,85 +83,3 @@ public class ExtractionServiceImpl implements  ExtractionService{
     }
 
 }
-
-
-
-
-
-
-//     public ExtractionResponse extract(List<MultipartFile> images) {
-
-//         MultipartBodyBuilder bodyBuilder = new MultipartBodyBuilder();
-
-//         for (MultipartFile image : images) {
-//             bodyBuilder.part(
-//                     "images",
-//                     new MultipartFileResource(image)
-//             );
-//         }
-
-//         MultiValueMap<String, HttpEntity<?>> multipartData =
-//                 bodyBuilder.build();
-
-//         return restClient.post()
-//                 .uri("/extract")
-//                 .contentType(MediaType.MULTIPART_FORM_DATA)
-//                 .body(multipartData)
-//                 .retrieve()
-//                 .body(ExtractionResponse.class);
-//     }
-// }
-
-
-
-// FAST API CODE
-// from typing import List
-
-// from fastapi import FastAPI, UploadFile, File
-
-// app = FastAPI()
-
-// @app.post("/analyze")
-// async def analyze(
-//     images: List[UploadFile] = File(...)
-// ):
-
-//     image_bytes = []
-
-//     for image in images:
-//         image_bytes.append(await image.read())
-
-//     # Run model against all images together
-
-//     result = {
-//         "classification": "PASS",
-//         "confidence": 0.97
-//     }
-
-//     return result
-
-
-
-
-
-// MultipartBodyBuilder builder = new MultipartBodyBuilder();
-
-// for (MultipartFile file : files) {
-//     builder.part(
-//         "files",
-//         new ByteArrayResource(file.getBytes()) {
-//             @Override
-//             public String getFilename() {
-//                 return file.getOriginalFilename();
-//             }
-//         }
-//     );
-// }
-
-// String response = webClient.post()
-//         .uri("/predict")
-//         .contentType(MediaType.MULTIPART_FORM_DATA)
-//         .body(BodyInserters.fromMultipartData(builder.build()))
-//         .retrieve()
-//         .bodyToMono(String.class)
-//         .block();
