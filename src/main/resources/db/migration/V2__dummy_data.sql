@@ -20,3 +20,6 @@ insert into instruction(recipe_id, step_number, description) values (1, 3, 'Stra
 insert into instruction(recipe_id, step_number, description) values (1, 4, 'Enjoy with Sokka and have nice dreams.');
 insert into instruction(recipe_id, step_number, description) values (2, 1, 'Add mystery ingredient to your dish.');
 
+-- Create list of sources
+insert into source(recipe_id, publisher, media_source) values (1, 'Cactus Juice Blog', 'https://cactusjuiceblog.com');
+insert into source(recipe_id, publisher, media_source) values (2, 'Mystery Ingredient Guide', 'image');

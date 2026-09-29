@@ -53,5 +53,9 @@ public class Recipe {
     )
     private List<Instruction> instructions;
 
-    // private Source source;
+    @OneToOne(mappedBy = "recipe",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private Source source;
 }

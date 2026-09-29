@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.mjm.api.recipe.model.Ingredient;
 import com.mjm.api.recipe.model.Instruction;
+import com.mjm.api.recipe.model.Source;
 
 import lombok.Getter;
 
@@ -20,4 +21,6 @@ public class UpdateRecipeRequest {
     private List<Ingredient> ingredients;
 
     private List<Instruction> instructions;
+
+    private Source source;
 }

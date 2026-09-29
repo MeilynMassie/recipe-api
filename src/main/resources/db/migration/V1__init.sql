@@ -3,6 +3,7 @@ CREATE SEQUENCE chef_id_seq START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE recipe_id_seq START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE ingredient_id_seq START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE instruction_id_seq START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE source_id_seq START WITH 1 INCREMENT BY 1;
 
 -- Chefs
 CREATE TABLE chef (
@@ -57,4 +58,17 @@ CREATE TABLE instruction (
 
     CONSTRAINT unique_recipe_step
         UNIQUE (recipe_id, step_number)
+);
+
+-- Sources
+CREATE TABLE source (
+    id BIGINT PRIMARY KEY DEFAULT nextval('source_id_seq'),
+    recipe_id BIGINT NOT NULL,
+    publisher TEXT,
+    media_source TEXT, -- media_source should be url or image
+
+    CONSTRAINT fk_source_recipe
+        FOREIGN KEY (recipe_id)
+        REFERENCES recipe(id) 
+        ON DELETE CASCADE
 );

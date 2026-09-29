@@ -50,6 +50,10 @@ public class RecipeServiceImpl implements RecipeService {
             recipe.getInstructions().forEach(instruction -> instruction.setRecipe(recipe));
         }
 
+        if (recipe.getSource() != null) {
+            recipe.getSource().setRecipe(recipe);
+        }
+
         recipeRepository.save(recipe);
     }
 
@@ -78,6 +82,9 @@ public class RecipeServiceImpl implements RecipeService {
         }
         if (recipeChangeRequest.getServings() != null) {
             recipe.setServings(recipeChangeRequest.getServings());
+        }
+        if (recipeChangeRequest.getSource() != null) {
+            recipe.setSource(recipeChangeRequest.getSource());
         }
 
         recipeRepository.save(recipe);

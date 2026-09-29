@@ -4,6 +4,7 @@ import com.mjm.api.recipe.dto.ChangeRequest.UpdateChefRequest;
 import com.mjm.api.recipe.dto.ChangeRequest.UpdateIngredientRequest;
 import com.mjm.api.recipe.dto.ChangeRequest.UpdateInstructionRequest;
 import com.mjm.api.recipe.dto.ChangeRequest.UpdateRecipeRequest;
+import com.mjm.api.recipe.model.Source;
 
 final class UpdateRequestValidator {
     private UpdateRequestValidator() {
@@ -19,7 +20,8 @@ final class UpdateRequestValidator {
         return request.getName() != null
                 || request.getPrep_time() != null
                 || request.getCook_time() != null
-                || request.getServings() != null;
+                || request.getServings() != null
+                || request.getSource() != null;
     }
 
     static boolean hasAnyIngredientUpdate(UpdateIngredientRequest request) {
@@ -33,4 +35,10 @@ final class UpdateRequestValidator {
         return request.getStep_number() != null
                 || request.getDescription() != null;
     }
+
+    static boolean hasAnySourceUpdate(Source request) {
+        return request.getPublisher() != null
+                || request.getMedia_source() != null;
+    }
+
 }
