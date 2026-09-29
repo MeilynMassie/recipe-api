@@ -42,7 +42,7 @@ class AuthControllerTest {
         UsernamePasswordAuthenticationToken token = (UsernamePasswordAuthenticationToken) captor.getValue();
         assertEquals("melon", token.getPrincipal());
         assertEquals("secret", token.getCredentials());
-        assertEquals("Login successful", result.getMessage());
+        assertEquals("Login successful", result.getToken());
     }
 
     @Test
