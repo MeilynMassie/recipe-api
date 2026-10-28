@@ -22,21 +22,23 @@
    a. `git config user.name`
 
    b. `git config user.email`
-4. TO CHANGE USERNAME AND EMAIL IN COMMIT (ALSO EASIER WITH A GIT LIBRARY)
+4. TO CHANGE USERNAME AND EMAIL IN COMMIT
 
     ```
-    git filter-branch --env-filter '
-    OLD_EMAIL="<WRONG_EMAIL>"
-    CORRECT_NAME="<CORRECT_USERNAME>"
-    CORRECT_EMAIL="<CORRECT_EMAIL>"
-    if < "$GIT_AUTHOR_EMAIL" = "$OLD_EMAIL" >; then
-        export GIT_AUTHOR_NAME="$CORRECT_NAME"
-        export GIT_AUTHOR_EMAIL="$CORRECT_EMAIL"
-    fi
+    1. git filter-repo --force \
+        --name-callback '
+        return b"MeilynMassie"
+        ' \
+        --email-callback '
+        return b"massiemeilyn@gmail.com"
+        '
 
-    if < "$GIT_COMMITTER_EMAIL" = "$OLD_EMAIL" >; then
-        export GIT_COMMITTER_NAME="$CORRECT_NAME"
-        export GIT_COMMITTER_EMAIL="$CORRECT_EMAIL"
-    fi
-    ' -- --all
+    2. git log --format="%an <%ae>"
+
+    3. git remote add origin https://github.com/MeilynMassie/recipe-api
+
+    4. git fetch origin
+
+    5. git push --force-with-lease origin main
+
     ```
