@@ -16,6 +16,7 @@ public class ChefUserDetailsService implements UserDetailsService {
     }
 
     @Override
+    // TODO: Update this function to use a regex to determine if user is using email or username to login
     public UserDetails loadUserByUsername(String login) throws UsernameNotFoundException {
          Chef chef = chefService.getChefByLogin(login);
 

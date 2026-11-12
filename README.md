@@ -44,7 +44,7 @@ In active development.
 - ✅ Full CRUD for chefs, recipes, ingredients, and instructions
 - ✅ Recipe extraction from URLs through the AI service
 - ✅ Centralized error handling and validation
-- 🚧 Authentication: login works; JWT tokens are next
+- 🚧 Authentication: account creation and login return JWTs through a reusable token service; refresh issuance and protected-route enforcement are still planned
 - 🚧 Recipe extraction from uploaded photos
 - 📋 Planned: search and filtering, tags, favorites, and recipe sharing
 

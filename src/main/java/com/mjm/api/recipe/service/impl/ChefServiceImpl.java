@@ -35,8 +35,8 @@ public class ChefServiceImpl implements ChefService {
     }
 
     @Override
-    public void createChef(Chef chef) {
-        chefRepository.save(chef);
+    public Chef createChef(Chef chef) {
+        return chefRepository.save(chef);
     }
 
     @Override

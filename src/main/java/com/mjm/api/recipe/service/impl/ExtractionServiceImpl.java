@@ -6,6 +6,7 @@ import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.MultipartBodyBuilder;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
@@ -22,9 +23,9 @@ public class ExtractionServiceImpl implements  ExtractionService{
     private final RestClient restClient;
     // private final ByteArrayResource byteArrayResource;
 
-    public ExtractionServiceImpl(RestClient.Builder builder) {
+    public ExtractionServiceImpl(RestClient.Builder builder, @Value("${app.fast.api.url}") String fastApiUrl) {
         this.restClient = builder
-                .baseUrl("${app.fast.api.url}")
+                .baseUrl(fastApiUrl)
                 .build();
     }
     
@@ -46,18 +47,6 @@ public class ExtractionServiceImpl implements  ExtractionService{
 
         // return response;
     }
-
-//     @Override
-// public RecipeExtraction extractRecipeFromUrl(String url) {
-
-//     RecipeUrlRequest request = new RecipeUrlRequest(url);
-
-//     return restClient.post()
-//             .uri("/extract/url")
-//             .body(request)
-//             .retrieve()
-//             .body(RecipeExtraction.class);
-// }
 
     @Override
     public RecipeExtraction extractRecipeFromImages(List<MultipartFile> images) {

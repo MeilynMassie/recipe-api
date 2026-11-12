@@ -2,6 +2,7 @@ package com.mjm.api.recipe.security;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.UUID;
 
 import javax.crypto.SecretKey;
 
@@ -38,6 +39,7 @@ public class JwtService {
 
         return Jwts.builder()
                 .subject(userDetails.getUsername())
+                .id(UUID.randomUUID().toString())
                 .issuedAt(now)
                 .expiration(expirationDate)
                 .signWith(getSigningKey())
@@ -74,5 +76,4 @@ public class JwtService {
         return expirationDate.before(new Date());
     }
 }
-
 

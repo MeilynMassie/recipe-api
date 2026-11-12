@@ -9,7 +9,7 @@ public interface ChefService {
     Chef getChef(Long id);
     Chef getChef(String username);
     List<Chef> getAllChefs();
-    void createChef(Chef chef);
+    Chef createChef(Chef chef);
     void deleteChef(Long id);
     void updateChefDetails(Long id, UpdateChefRequest chef);
     Chef getChefByLogin(String login);

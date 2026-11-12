@@ -18,6 +18,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.mjm.api.recipe.model.Chef;
 import com.mjm.api.recipe.dto.ChangeRequest.UpdateChefRequest;
+import com.mjm.api.recipe.dto.TokenResponse;
+import com.mjm.api.recipe.security.ChefUserDetails;
+import com.mjm.api.recipe.security.JwtService;
 import com.mjm.api.recipe.service.ChefService;
 
 import jakarta.validation.Valid;
@@ -29,10 +32,12 @@ public class ChefController {
 
     private final ChefService chefService;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
-    public ChefController(ChefService chefService, PasswordEncoder passwordEncoder) {
+    public ChefController(ChefService chefService, PasswordEncoder passwordEncoder, JwtService jwtService) {
         this.chefService = chefService;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     @GetMapping
@@ -52,10 +57,11 @@ public class ChefController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> createChef(@Valid @RequestBody Chef chef) {
+    public ResponseEntity<TokenResponse> createChef(@Valid @RequestBody Chef chef) {
         chef.setPassword(passwordEncoder.encode(chef.getPassword()));
-        chefService.createChef(chef);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        Chef createdChef = chefService.createChef(chef);
+        String token = jwtService.generateToken(new ChefUserDetails(createdChef));
+        return ResponseEntity.status(HttpStatus.CREATED).body(new TokenResponse(token));
     }
 
     @DeleteMapping("/{id}")

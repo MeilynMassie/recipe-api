@@ -6,7 +6,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.mjm.api.recipe.dto.Login.LoginRequest;
-import com.mjm.api.recipe.dto.Login.LoginResponse;
+import com.mjm.api.recipe.dto.TokenResponse;
 import com.mjm.api.recipe.security.JwtService;
 
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,7 +28,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public LoginResponse login(@RequestBody LoginRequest loginRequest) {
+    public TokenResponse login(@RequestBody LoginRequest loginRequest) {
         Authentication authentication = authenticationManager.authenticate( 
             new UsernamePasswordAuthenticationToken(
                 loginRequest.getLogin(),
@@ -38,6 +38,6 @@ public class AuthController {
 
         String token = jwtService.generateToken((UserDetails) authentication.getPrincipal());
         System.out.println("Login successful for user: " + loginRequest.getLogin());
-        return new LoginResponse(token);
+        return new TokenResponse(token);
     }
 }
