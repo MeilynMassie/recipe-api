@@ -17,6 +17,10 @@ public class ChefUserDetails implements UserDetails {
         this.chef = chef;
     }
 
+    public Long getId() {
+        return chef.getId();
+    }
+
     public String getEmail() {
         return chef.getEmail();
     }

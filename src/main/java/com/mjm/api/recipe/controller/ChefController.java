@@ -61,7 +61,7 @@ public class ChefController {
         chef.setPassword(passwordEncoder.encode(chef.getPassword()));
         Chef createdChef = chefService.createChef(chef);
         String token = jwtService.generateToken(new ChefUserDetails(createdChef));
-        return ResponseEntity.status(HttpStatus.CREATED).body(new TokenResponse(token));
+        return ResponseEntity.status(HttpStatus.CREATED).body(new TokenResponse(token, createdChef.getId()));
     }
 
     @DeleteMapping("/{id}")

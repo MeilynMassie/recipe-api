@@ -3,10 +3,10 @@ package com.mjm.api.recipe.controller;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import com.mjm.api.recipe.dto.Login.LoginRequest;
 import com.mjm.api.recipe.dto.TokenResponse;
+import com.mjm.api.recipe.security.ChefUserDetails;
 import com.mjm.api.recipe.security.JwtService;
 
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -36,8 +36,9 @@ public class AuthController {
             )
         );
 
-        String token = jwtService.generateToken((UserDetails) authentication.getPrincipal());
+        ChefUserDetails chefUserDetails = (ChefUserDetails) authentication.getPrincipal();
+        String token = jwtService.generateToken(chefUserDetails);
         System.out.println("Login successful for user: " + loginRequest.getLogin());
-        return new TokenResponse(token);
+        return new TokenResponse(token, chefUserDetails.getId());
     }
 }
